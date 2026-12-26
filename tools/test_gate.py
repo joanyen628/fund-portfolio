@@ -11,9 +11,10 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import build_site  # noqa: E402
 import collect  # noqa: E402
+from scripts import validate_data as vd  # noqa: E402
 
 
 def main():
@@ -74,6 +75,13 @@ def main():
     few = {"ok": set(ids[:44]), "failed": [], "names": {}, "date": "", "usual": "", **{k: {i: 1 for i in ids[:44]} for k in ("配置", "參考指標", "前十大持股", "配置種類")}}
     prev = {**few, "ok": set(ids[:46])}
     assert not collect.compare(few, prev, 46)[1] and "逐漸減少" in collect.compare(few, prev, 50)[1][0], "慢慢變少應擋下"
+
+    old = {"股票": 34, "固定收益": 12, "多元資產": 3, "貨幣市場": 1}
+    assert not vd.compare({**old, "股票": 33}, old, 10) and vd.compare({**old, "股票": 20}, old, 10), "整體少超過 10% 應擋下"
+    assert not vd.compare({**old, "股票": 20}, old, 10, True) and vd.compare({**old, "貨幣市場": 0}, old, 10, True), "放行後可減少，但類別歸零仍應擋下"
+    used, _, data = attempt(lambda x: (x["top10"].__setitem__("名稱", None), x["exposures"].__setitem__("項目名稱", None)))
+    assert used and "NaN" not in json.dumps(data), "名稱空白時網頁資料不可出現 NaN"
+    assert vd.content([{"id": "1", "name": None, "asset": "股票", "blocks": [1]}]) and vd.content([]), "缺名稱或沒有基金應擋下"
 
     has = [i for i in ids if (base["top10"]["基金ID"] == i).any()][:2]
     used, health, data = attempt(lambda x: (drop("top10", has)(x), drop("exposures", has)(x)))
