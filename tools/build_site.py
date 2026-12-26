@@ -37,7 +37,7 @@ def load_latest(data_dir: Path, run: dict) -> dict:
         blocks = {}
         for _, e in expo[expo["基金ID"] == fid].iterrows():
             key = (e["分類類型"], _clean(e["資料日期"]))
-            blocks.setdefault(key, []).append([e["項目名稱"], _clean(e["基金(%)"]),
+            blocks.setdefault(key, []).append([_clean(e["項目名稱"]), _clean(e["基金(%)"]),
                                                _clean(e["參考指標(%)"]), _clean(e["差異(百分點)"])])
         t = top[top["基金ID"] == fid]
         out.append({
@@ -48,7 +48,7 @@ def load_latest(data_dir: Path, run: dict) -> dict:
             "url": _clean(f.get("網址")),
             "blocks": [{"type": k[0], "date": k[1], "rows": v} for k, v in blocks.items()],
             "top": {"date": _clean(t["資料日期"].iloc[0]) if len(t) else None,
-                    "rows": [[r["名稱"], _clean(r["權重(%)"])] for _, r in t.iterrows()]},
+                    "rows": [[_clean(r["名稱"]), _clean(r["權重(%)"])] for _, r in t.iterrows()]},
         })
     return {"funds": out}
 

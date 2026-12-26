@@ -9,7 +9,8 @@
 
 ## 交接急救手冊
 
-**平常不需要做任何事。** 有異常時會自動開一張 GitHub Issue「資料更新異常，需要處理」，恢復後自動關閉。
+**平常不需要做任何事。** 有異常時會自動開一張 GitHub Issue，恢復後自動關閉。
+標題 `[爬蟲異常]` 要處理，`[資料提醒]` 有空再看。
 網頁右上方的徽章也看得到：🟢 資料正常、🟡 沿用舊資料、🔴 已經超過 10 天沒更新。
 
 **資料抓錯時不會蓋掉舊資料**，網站會維持上一版，所以不必急著處理。
@@ -35,11 +36,11 @@
 | 資料日期倒退 | 官網回傳舊資料 | 隔天再跑 |
 | 配置資料日超過 100 天 | 官網很久沒更新，或日期抓錯 | 打開官網比對日期 |
 | 另一個網站很久沒更新 | 兩個網站每天互相監看；對方的排程停了，或網站打不開 | 到**對方**專案的 Actions →「更新基金資料」。看到 disabled 就按 **Enable workflow**，再按 Run workflow |
-| 這次更新沒有完成 | 程式中途停止，網站維持原樣 | 點 Issue 裡的執行紀錄，看第一個紅色 ✗。`pip`、`playwright`、`deploy` 多半重跑就好；`test_gate.py` 失敗代表程式被改壞，到檔案的 History 還原 |
+| 這次更新沒有完成 | 程式中途停止，網站維持原樣 | 點 Issue 裡的執行紀錄，看第一個紅色 ✗。`pip`、`playwright`、`deploy` 多半重跑就好；`test_gate.py` 失敗代表程式被改壞，到檔案的 History 還原；`validate_data.py` 失敗看 Issue 的「原因」，檔數真的變少才放行 |
 
 ### 第三步：官網改版，需要改程式
 
-都在 `parse.py`，把 Issue 內容、下面對應的函式與任一檔基金的網址交給工程師或 AI 工具處理：
+都在 `parse.py`，把 Issue 內容、下面對應的函式與任一檔基金的網址交給工程師或 AI 工具處理。AI 工具請先讀 [CLAUDE.md](CLAUDE.md)；想在 GitHub 上直接請 Claude 修，見 [選配設定](.github/workflows/claude-auto-fix.yml.example)。
 
 | 壞掉的部分 | 函式 | 靠什麼找到資料 |
 |---|---|---|
@@ -61,7 +62,7 @@ python main.py --force --out output
 python tools/collect.py output data
 ```
 
-再把 `data` 資料夾上傳到 GitHub，「快速發布」會自動重建網站。
+再把 `data` 資料夾上傳到 GitHub，「快速發布」會自動重建網站。檔數真的變少而被擋下時，手動執行「快速發布」並勾選「放行」。
 
 ### 接手當天要做的 3 件事
 
@@ -89,6 +90,8 @@ python tools/collect.py output data
 - **資料閘門：** 與上一次同範圍的資料相比，減少超過 10%、整批變空白或日期倒退，就不採用。
 - **防止慢慢變少：** 檔數也跟 90 天內的最高值比。
 - **個別基金缺資料：** 網頁用較早的版本補上並標示日期；Excel 維持當次抓到的內容。
+- **發布前總檢查：** `scripts/validate_data.py` 確認檔案完整、總檔數不低於線上版本的 90%、沒有任何類別歸零；不通過就不發布。
+- **改程式先開 PR：** 「檢查 PR」會自動測試，通過再合併。
 - **歷史版本：** 保留最近 26 次，隨時可下載。
 - **版本全部鎖定：** 套件、Python 3.12、Ubuntu 24.04。
 
@@ -100,6 +103,8 @@ main.py fetch.py parse.py report.py   爬蟲
 tools/collect.py         資料閘門，把結果存進 data/
 tools/build_site.py      產生網頁
 tools/test_gate.py       用壞資料測試閘門，每次更新前自動執行
+scripts/validate_data.py 發布前最後一關，不通過就不發布
+CLAUDE.md、.claude/      給 AI 工具的工作守則與驗證步驟
 alert.py                 異常時自動開 Issue，恢復後關閉；兩個專案各有一份相同的，要改請一起改
 .github/workflows/watch.yml   每天檢查另一個網站有沒有正常更新
 data/                    歷史資料、runs.json（版本紀錄）、health.json（最近一次的異常）
