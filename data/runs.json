@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-27",
+  "site": "hk",
+  "xlsx": "blackrock_hk_20261227.xlsx",
+  "csv_zip": "blackrock_hk_20261227_csv.zip",
+  "classes": "A2 USD",
+  "funds_ok": 50,
+  "funds_failed": 0,
+  "updated_at": "2026-12-27T23:43:25+00:00"
+ },
+ {
   "date": "2026-12-23",
   "site": "hk",
   "xlsx": "blackrock_hk_20261223.xlsx",
