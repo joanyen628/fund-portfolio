@@ -20,7 +20,8 @@ T=$(mktemp -d) && cp -R . "$T/p" && (
   python -m compileall -q main.py fetch.py parse.py report.py config.py alert.py tools scripts &&
   python tools/test_gate.py &&
   python tools/build_site.py data docs &&
-  python scripts/validate_data.py
+  python scripts/validate_data.py &&
+  python scripts/test_alert.py
 ) && echo "通過，重建的網頁在 $T/p/docs"
 ```
 
