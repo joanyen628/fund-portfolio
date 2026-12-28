@@ -16,7 +16,7 @@ BlackRock 香港站（基金範圍依台灣銷售清單）
 - 設定都在 `config.py`。官網改版時改 `parse.py`，對照表在 README 第三步。
 - 網頁資料內嵌在 `docs/index.html`，不是執行時才讀 JSON。
 - 資料來源不是 MoneyDJ，也不讀取 fund-query 的資料。
-- `update.yml` 每週一完整更新；`publish.yml` 在版面或資料改動後重建；`check.yml` 檢查 PR；`watch.yml` 監看另一個網站。
+- `update.yml` 每週一完整更新；`publish.yml` 在版面或資料改動後重建；`check.yml` 檢查 PR；`watch.yml` 每天監看另一個網站，並在有 `[爬蟲異常]` 時自動重跑更新（同一次異常最多 2 次，`alert.py` 的 `RETRY_LIMIT`）。
 
 ## 硬性規則
 

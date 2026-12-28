@@ -21,3 +21,4 @@ jobs:
       - run: python tools/test_gate.py
       - run: python tools/build_site.py data docs
       - run: python scripts/validate_data.py
+      - run: python scripts/test_alert.py
