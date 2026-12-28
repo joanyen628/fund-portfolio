@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import config  # noqa: E402
 
 DEFAULT_CLASSES = "A2 USD"
-FIX = "開 https://www.blackrock.com/hk/zh/products/product-list 看網站是否正常，再查 README「交接急救手冊」的對照表"
+FIX = "開 https://www.blackrock.com/hk/zh/products/product-list 看網站是否正常，再查 README「異常處理手冊」的對照表"
 
 
 def measure(xlsx: Path) -> dict:
