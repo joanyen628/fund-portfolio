@@ -129,10 +129,10 @@ header .w{position:relative;padding-right:84px}#menu{position:absolute;right:20p
 h2.s{font-size:calc(19*var(--u));margin:36px 0 10px}
 #hist{border-collapse:collapse;font-size:calc(15*var(--u))}#hist td,#hist th{border-bottom:1px solid var(--line);padding:6px 14px 6px 0;text-align:left}
 @media(max-width:860px){.w{padding-inline:14px}input[type=search]{width:100%}}
-/* 依視窗寬度自動伸縮，不判斷機型：內容撐滿視窗；1600px 以下 --u 為 1px，更寬時字級與欄寬等比放大；env() 避開手機瀏海 */
+/* 依視窗寬度自動伸縮，不判斷機型：內容依文字大小決定寬度並置中；1600px 以下 --u 為 1px，更寬時字級與欄寬等比放大；env() 避開手機瀏海 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{--u:clamp(1px,.65px + .0219vw,1.6px);--pad:max(clamp(14px,1.55vw,56px),env(safe-area-inset-left),env(safe-area-inset-right))}
-.w{padding-inline:var(--pad)}header .w{padding-right:calc(var(--pad) + 52px)}#menu{right:var(--pad)}
+.w{padding-inline:var(--pad);max-width:calc(1080*var(--u))}header .w{padding-right:calc(var(--pad) + 52px)}#menu{right:var(--pad)}
 @media(max-width:600px){#t{table-layout:fixed}#t>thead th,#t tr.r>td{font-size:13px;padding:6px 4px;white-space:normal;overflow-wrap:anywhere}#t>thead th:first-child,#t td.cat{width:36px}#t>thead th:nth-child(3){width:48px}#t>thead th:nth-child(4){width:56px}#t>thead th:nth-child(5){width:74px}.f>div:has(input){flex:1 1 100%}#t tr.d>td{padding:8px 6px}}
 </style>
 </head>
