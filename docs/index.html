@@ -2,53 +2,58 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <title>貝萊德基金 投資配置查詢</title>
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#111;--sub:#555;--line:#c9c9c9;--soft:#f2f2f2;--on:#ffce00;--onink:#111;--pos:#0a7a32;--neg:#c8102e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16*var(--u))/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 header{background:#000;color:#fff;border-bottom:6px solid #ffce00}
-.w{max-width:1320px;margin:auto;padding:0 20px}
+.w{margin:auto;padding:0 20px}
 header .w{padding-block:18px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
-h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0;font-weight:800}
-header p{margin:0;color:#d0d0d0;font-size:14px}
+h1{font-size:clamp(24px,3.4vw,calc(34*var(--u)));line-height:1.15;margin:0;font-weight:800}
+header p{margin:0;color:#d0d0d0;font-size:calc(14*var(--u))}
 button,select,input{font:inherit;color:inherit}
 button,a.b{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
 button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
 a.b.dark{background:#111;color:#fff;border-color:#111;font-weight:700}
 :focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 .f{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-block:20px 18px}
-.f>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.f span{color:var(--sub);font-size:14px;margin-right:2px}#cats{display:flex;flex-wrap:wrap;gap:6px}#cats button{color:var(--ink)}
-input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 10px;width:260px}
+.f>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.f span{color:var(--sub);font-size:calc(14*var(--u));margin-right:2px}#cats{display:flex;flex-wrap:wrap;gap:6px}#cats button{color:var(--ink)}
+input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 10px;width:calc(260*var(--u))}
 .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.bar h2{font-size:21px;margin:0}.bar div{display:flex;flex-wrap:wrap;gap:8px}
+.bar h2{font-size:calc(21*var(--u));margin:0}.bar div{display:flex;flex-wrap:wrap;gap:8px}
 .scroll{overflow-x:auto}
 #t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-#t th{background:#111;color:#fff;padding:7px 8px;font-size:14px;text-align:left;white-space:nowrap}
+#t th{background:#111;color:#fff;padding:7px 8px;font-size:calc(14*var(--u));text-align:left;white-space:nowrap}
 #t td{border:1px solid var(--line);padding:6px 8px;vertical-align:middle}
-#t th:first-child,#t td.cat{width:96px}
-#t td.cat{color:#fff;font-weight:700;text-align:center;white-space:nowrap}
+#t>thead th:first-child,#t td.cat{width:calc(96*var(--u))}
+.mid{display:block}#t td.cat{vertical-align:top;color:#fff;font-weight:700;text-align:center;white-space:nowrap}
 #t tbody tr.r{cursor:pointer}#t tbody tr.r:hover td:not(.cat){background:#fafafa}
 .x::before{content:"▸";display:inline-block;width:1.1em;color:#777}tr.open .x::before{content:"▾"}
 .nm{font-weight:700}
 tr.d>td{border:1px solid #333;background:#f7f7f7;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.grid h3{font-size:15px;margin:0 0 4px}.grid h3 small{color:var(--sub);font-weight:400}
-.dv table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(290*var(--u))),1fr));gap:14px}
+.grid h3{font-size:calc(15*var(--u));margin:0 0 4px}.grid h3 small{color:var(--sub);font-weight:400}
+.dv table{width:100%;border-collapse:collapse;font-size:calc(14*var(--u));background:#fff;border:1px solid var(--line)}
 .dv th{background:#333;color:#fff;padding:4px 8px;white-space:nowrap;font-weight:600;text-align:right}.dv th:first-child{text-align:left}
 .dv td{padding:3px 8px;border-top:1px solid #e3e3e3;text-align:right}.dv td:first-child{text-align:left}
 .pos{color:var(--pos);font-weight:600}.neg{color:var(--neg);font-weight:600}
-.note{color:var(--sub);font-size:14px;margin:14px 0 0}
+.note{color:var(--sub);font-size:calc(14*var(--u));margin:14px 0 0}
 header .w{position:relative;padding-right:84px}#menu{position:absolute;right:20px;top:14px}
 #menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:6px;color:#fff}#menu summary::-webkit-details-marker{display:none}#menu summary:hover,#menu[open] summary{background:#333}
 #menu nav{position:absolute;right:0;top:50px;z-index:20;width:min(300px,calc(100vw - 28px));background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0004;overflow:hidden}
-#menu a{display:block;padding:12px 16px;color:#111;text-decoration:none;font-weight:700}#menu a+a{border-top:1px solid var(--line)}#menu a:hover{background:var(--soft)}#menu a[aria-current]{box-shadow:inset 5px 0 #ffce00}#menu small{display:block;color:var(--sub);font-weight:400;font-size:13px}
+#menu a{display:block;padding:12px 16px;color:#111;text-decoration:none;font-weight:700}#menu a+a{border-top:1px solid var(--line)}#menu a:hover{background:var(--soft)}#menu a[aria-current]{box-shadow:inset 5px 0 #ffce00}#menu small{display:block;color:var(--sub);font-weight:400;font-size:calc(13*var(--u))}
 @media(max-width:860px){#menu{right:14px;top:10px}header .w{padding-right:66px}}
 .hd{text-align:right}@media(max-width:860px){.hd{text-align:left}}#badge{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:99px;font-size:13px;font-weight:700;text-decoration:none;background:#1d6b3a;color:#fff}#badge.warn{background:#ffce00;color:#111}#badge.bad{background:#c8102e;color:#fff}.old{background:#fff3b0;color:#5c4300;border-radius:4px;padding:1px 6px}
-h2.s{font-size:19px;margin:36px 0 10px}
-#hist{border-collapse:collapse;font-size:15px}#hist td,#hist th{border-bottom:1px solid var(--line);padding:6px 14px 6px 0;text-align:left}
-@media(max-width:860px){.w{padding-inline:14px}#t{min-width:640px}input[type=search]{width:100%}}
+h2.s{font-size:calc(19*var(--u));margin:36px 0 10px}
+#hist{border-collapse:collapse;font-size:calc(15*var(--u))}#hist td,#hist th{border-bottom:1px solid var(--line);padding:6px 14px 6px 0;text-align:left}
+@media(max-width:860px){.w{padding-inline:14px}input[type=search]{width:100%}}
+/* 依視窗寬度自動伸縮，不判斷機型：內容撐滿視窗；1600px 以下 --u 為 1px，更寬時字級與欄寬等比放大；env() 避開手機瀏海 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--u:clamp(1px,.65px + .0219vw,1.6px);--pad:max(clamp(14px,1.55vw,56px),env(safe-area-inset-left),env(safe-area-inset-right))}
+.w{padding-inline:var(--pad)}header .w{padding-right:calc(var(--pad) + 52px)}#menu{right:var(--pad)}
+@media(max-width:600px){#t{table-layout:fixed}#t>thead th,#t tr.r>td{font-size:13px;padding:6px 4px;white-space:normal;overflow-wrap:anywhere}#t>thead th:first-child,#t td.cat{width:36px}#t>thead th:nth-child(3){width:48px}#t>thead th:nth-child(4){width:56px}#t>thead th:nth-child(5){width:74px}.f>div:has(input){flex:1 1 100%}#t tr.d>td{padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -114,8 +119,8 @@ function render(){
     let j = i; while (j < list.length && list[j].asset === list[i].asset) j++;
     list.slice(i, j).forEach((f, k) => {
       const tr = document.createElement('tr'); tr.className = 'r';
-      tr.innerHTML = (k===0 ? `<td class="cat" rowspan="${j-i}" style="background:${COLORS[f.asset]||'#666'}">${esc(f.asset||'其他')}</td>` : '') +
-        `<td><span class="x"></span><span class="nm">${esc(f.name)}</span></td><td>${esc(f.cls)}</td><td>${esc(f.id)}</td><td style="color:var(--sub);font-size:14px">${esc(f.blocks.map(b=>b.type).join('、'))}</td>`;
+      tr.innerHTML = (k===0 ? `<td class="cat" rowspan="${j-i}" style="background:${COLORS[f.asset]||'#666'}"><span class="mid">${esc(f.asset||'其他')}</span></td>` : '') +
+        `<td><span class="x"></span><span class="nm">${esc(f.name)}</span></td><td>${esc(f.cls)}</td><td>${esc(f.id)}</td><td style="color:var(--sub);font-size:calc(14*var(--u))">${esc(f.blocks.map(b=>b.type).join('、'))}</td>`;
       if (k===0) cell = tr.querySelector('.cat');
       const own = cell;  // 展開時類別格要跟著加高，否則同類別最後幾檔會往左錯位
       tr.onclick = () => {
@@ -145,6 +150,11 @@ const menuBox = document.querySelector('#menu');
 // 選單：點外面或按 Esc 收起
 document.addEventListener('click',e=>{if(!menuBox.contains(e.target))menuBox.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuBox.open){menuBox.open=false;menuBox.querySelector('summary').focus()}});
+// 資產類別的文字放在該類別「目前看得到的範圍」正中間，捲動時跟著移動
+const midCat=()=>{for(const [c,y] of [...document.querySelectorAll('#t .mid')].map(c=>{const q=c.parentNode.getBoundingClientRect(),h=c.offsetHeight,a=Math.max(q.top,0),z=Math.min(q.bottom,innerHeight);
+ return [c,Math.max(0,Math.min(q.height-h,(z-a<h?q.height/2:(a+z)/2-q.top)-h/2))-c.offsetTop]}))c.style.transform=`translateY(${y}px)`};
+let midT=0;const midSoon=()=>{midT=midT||requestAnimationFrame(()=>{midT=0;midCat()})};
+addEventListener('scroll',midSoon,{passive:true});addEventListener('resize',midSoon);new MutationObserver(midSoon).observe(document.querySelector('#t tbody'),{childList:true});
 document.querySelector('#q').oninput = render;
 render();
 </script>
