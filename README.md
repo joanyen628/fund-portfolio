@@ -1,6 +1,6 @@
 # 貝萊德基金投資配置查詢
 
-網站：https://toooooooommyccccc05.github.io/fund-portfolio/
+網站：https://joanyen628.github.io/fund-portfolio/
 
 每週一早上約 7:17（台灣時間）自動抓 BlackRock 香港站，產生 Excel、CSV 與網頁：每檔基金的配置（本基金／參考指標／加減碼）與前十大持股。
 範圍是台灣有銷售的 A2 USD 級別，約 50 檔。
